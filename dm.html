@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DealMaker Catalyst | Elite Deal Makers</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ─────────────────────────────────────────
+   TOKENS  (DealMaker logo palette)
+───────────────────────────────────────── */
+:root{
+  --y:#F5C800; --o:#E87A00; --r:#C63B1E;
+  --ol:#7A6B28; --g:#2E7D4F; --b:#1B4F8A;
+  --black:#08090A; --dark:#0F1014; --panel:#14161B;
+  --border:rgba(255,255,255,.08);
+  --txt:#E8E4DC; --muted:rgba(232,228,220,.55);
+  --grad:linear-gradient(90deg,#F5C800 0%,#E87A00 18%,#C63B1E 38%,#7A6B28 56%,#2E7D4F 76%,#1B4F8A 100%);
+  --grad45:linear-gradient(135deg,#F5C800 0%,#E87A00 18%,#C63B1E 38%,#7A6B28 56%,#2E7D4F 76%,#1B4F8A 100%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--txt);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── UTILITIES ── */
+.gt{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gt45{background:var(--grad45);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.container{max-width:1200px;margin:0 auto;padding:0 40px}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.section-h{font-family:'Sora',sans-serif;font-size:clamp(1.9rem,3.5vw,3rem);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.section-p{font-size:1rem;color:var(--muted);line-height:1.8;max-width:580px}
+
+/* ── TOP BANNER ── */
+.top-banner{background:var(--grad);padding:11px 24px;text-align:center;font-size:.8rem;font-weight:600;color:#000;letter-spacing:.04em}
+.top-banner a{color:#000;font-weight:700;text-decoration:underline;margin-left:8px}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(8,9,10,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1200px;margin:0 auto;padding:0 40px}
+.nav-logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.nav-logo sup{font-size:.55rem;vertical-align:super;opacity:.6}
+.nav-menu{display:flex;gap:6px;align-items:center;list-style:none}
+.nav-menu>li>a{padding:8px 14px;font-size:.85rem;font-weight:500;color:var(--muted);border-radius:6px;transition:color .2s,background .2s;white-space:nowrap}
+.nav-menu>li>a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn-ghost{padding:9px 20px;border:1px solid var(--border);border-radius:7px;font-size:.84rem;font-weight:500;color:var(--txt);transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:rgba(245,200,0,.5);color:var(--y)}
+.btn-cta{padding:10px 22px;background:var(--grad);color:#000;font-weight:700;font-size:.84rem;border-radius:7px;transition:opacity .2s,transform .2s}
+.btn-cta:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{position:relative;overflow:hidden;padding:100px 0 80px;min-height:90vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1800&q=80') center/cover no-repeat;filter:brightness(.22)}
+.hero-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,9,10,.96) 50%,rgba(8,9,10,.3) 100%),linear-gradient(to top,rgba(8,9,10,.9) 0%,transparent 50%)}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;padding:0 40px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,200,0,.1);border:1px solid rgba(245,200,0,.25);border-radius:100px;padding:6px 16px;font-size:.75rem;font-weight:600;color:var(--y);letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--y)}
+.hero-h{font-family:'Sora',sans-serif;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:24px}
+.hero-sub{font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:32px;max-width:500px}
+.hero-date-row{display:flex;align-items:center;gap:12px;font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:36px;color:var(--txt)}
+.hero-date-row::before{content:'';display:block;width:32px;height:2px;background:var(--grad);flex-shrink:0}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-btns .btn-cta{padding:14px 32px;font-size:.9rem;border-radius:8px}
+.hero-btns .btn-ghost{padding:14px 32px;font-size:.9rem;border-radius:8px}
+
+/* Floating image cluster */
+.hero-visual{position:relative;height:480px}
+.hv-main{position:absolute;right:0;top:0;width:340px;height:280px;border-radius:16px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.6)}
+.hv-main img{width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+.hv-pill{position:absolute;right:20px;top:20px;background:var(--grad);color:#000;font-size:.7rem;font-weight:700;padding:6px 14px;border-radius:100px;letter-spacing:.08em;text-transform:uppercase}
+.hv-card1{position:absolute;left:0;top:160px;width:220px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hv-card1 img{width:100%;height:160px;object-fit:cover;filter:brightness(.8)}
+.hv-card2{position:absolute;right:30px;bottom:0;width:200px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hv-card2 img{width:100%;height:140px;object-fit:cover;filter:brightness(.8)}
+.hv-stat{position:absolute;left:30px;top:60px;background:rgba(20,22,27,.92);border:1px solid var(--border);border-radius:12px;padding:16px 22px;backdrop-filter:blur(10px)}
+.hv-stat-num{font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;line-height:1}
+.hv-stat-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+
+/* ── LOGO BAR ── */
+.logo-bar{padding:48px 0;border-bottom:1px solid var(--border)}
+.logo-bar-label{text-align:center;font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.logo-scroll{display:flex;align-items:center;justify-content:center;gap:52px;flex-wrap:wrap}
+.logo-scroll span{font-family:'Sora',sans-serif;font-size:.95rem;font-weight:600;color:rgba(232,228,220,.25);letter-spacing:.04em;white-space:nowrap;transition:color .3s}
+.logo-scroll span:hover{color:rgba(232,228,220,.6)}
+
+/* ── FEATURE BLOCK (alternating) ── */
+.feature-section{padding:96px 0}
+.feature-block{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:100px}
+.feature-block:last-child{margin-bottom:0}
+.feature-block.reverse{direction:rtl}
+.feature-block.reverse>*{direction:ltr}
+.feature-img-wrap{position:relative;border-radius:18px;overflow:hidden}
+.feature-img-wrap img{width:100%;height:420px;object-fit:cover;filter:brightness(.8);transition:filter .4s}
+.feature-img-wrap:hover img{filter:brightness(.95)}
+.feature-img-badge{position:absolute;bottom:20px;left:20px;background:var(--grad);color:#000;font-size:.72rem;font-weight:700;padding:7px 16px;border-radius:100px;letter-spacing:.08em;text-transform:uppercase}
+.feature-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,10,.5) 0%,transparent 50%)}
+.feature-tag{display:inline-block;background:rgba(245,200,0,.1);border:1px solid rgba(245,200,0,.2);border-radius:100px;padding:5px 14px;font-size:.7rem;font-weight:600;color:var(--y);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.feature-h{font-family:'Sora',sans-serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:16px}
+.feature-p{font-size:.97rem;color:var(--muted);line-height:1.8;margin-bottom:28px}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.feature-list li{display:flex;gap:12px;align-items:flex-start;font-size:.93rem;color:var(--muted)}
+.feature-list li::before{content:'';flex-shrink:0;width:20px;height:20px;border-radius:50%;background:rgba(46,125,79,.18);border:1px solid rgba(46,125,79,.35);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.feature-list li .ck{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:rgba(46,125,79,.18);border:1px solid rgba(46,125,79,.35);display:flex;align-items:center;justify-content:center;margin-top:2px;font-size:.65rem;color:var(--g)}
+.feature-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;color:var(--y);transition:gap .2s}
+.feature-link:hover{gap:14px}
+
+/* ── STATS BAND ── */
+.stats-band{padding:80px 0;background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.stats-band::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.stat-cell{padding:48px 32px;text-align:center;border-right:1px solid var(--border)}
+.stat-cell:last-child{border-right:none}
+.stat-num{font-family:'Sora',sans-serif;font-size:3.2rem;font-weight:800;line-height:1;margin-bottom:8px}
+.stat-desc{font-size:.82rem;color:var(--muted);line-height:1.5;max-width:160px;margin:0 auto}
+
+/* ── OFFERINGS CARDS ── */
+.offerings-section{padding:96px 0;background:var(--dark)}
+.offerings-header{text-align:center;max-width:600px;margin:0 auto 64px}
+.offerings-header .section-p{margin:16px auto 0}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.o-card{border-radius:16px;background:var(--panel);border:1px solid var(--border);overflow:hidden;transition:border-color .3s,transform .3s}
+.o-card:hover{border-color:rgba(245,200,0,.25);transform:translateY(-4px)}
+.o-card-img{width:100%;height:200px;object-fit:cover;filter:brightness(.65);transition:filter .4s}
+.o-card:hover .o-card-img{filter:brightness(.85)}
+.o-card-body{padding:28px 28px 32px}
+.o-card-num{font-family:'Sora',sans-serif;font-size:3.5rem;font-weight:800;line-height:1;color:rgba(255,255,255,.05);margin-bottom:-10px}
+.o-card-title{font-family:'Sora',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:10px;line-height:1.2}
+.o-card-p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.o-card-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:5px 12px;border-radius:100px;font-size:.72rem;font-weight:600;letter-spacing:.05em}
+.tag-y{background:rgba(245,200,0,.12);color:var(--y);border:1px solid rgba(245,200,0,.2)}
+.tag-g{background:rgba(46,125,79,.12);color:#5ec98a;border:1px solid rgba(46,125,79,.25)}
+.tag-b{background:rgba(27,79,138,.15);color:#6ea8d8;border:1px solid rgba(27,79,138,.3)}
+.tag-r{background:rgba(198,59,30,.12);color:#e8845e;border:1px solid rgba(198,59,30,.25)}
+.o-card-accent{height:3px;margin-top:28px}
+
+/* ── FULL-WIDTH PHOTO QUOTE ── */
+.quote-section{position:relative;height:520px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.quote-bg{position:absolute;inset:0}
+.quote-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.3)}
+.quote-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,9,10,.3),rgba(8,9,10,.7))}
+.quote-content{position:relative;z-index:2;padding:40px;max-width:800px}
+.quote-mark{font-family:'Sora',sans-serif;font-size:8rem;line-height:.6;font-weight:800;color:rgba(245,200,0,.25);margin-bottom:8px}
+.quote-text{font-family:'Sora',sans-serif;font-size:clamp(1.5rem,3vw,2.4rem);font-weight:700;line-height:1.3;letter-spacing:-.02em;margin-bottom:20px}
+.quote-attr{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.08em}
+
+/* ── TESTIMONIALS ── */
+.testi-section{padding:96px 0}
+.testi-header{text-align:center;margin-bottom:60px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+.testi-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s}
+.testi-card:hover{border-color:rgba(245,200,0,.2)}
+.testi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.testi-card:nth-child(1)::before,.testi-card:nth-child(4)::before{background:linear-gradient(90deg,var(--y),var(--o))}
+.testi-card:nth-child(2)::before,.testi-card:nth-child(5)::before{background:linear-gradient(90deg,var(--r),var(--ol))}
+.testi-card:nth-child(3)::before,.testi-card:nth-child(6)::before{background:linear-gradient(90deg,var(--g),var(--b))}
+.testi-stars{color:var(--y);font-size:.75rem;letter-spacing:2px;margin-bottom:14px}
+.testi-q{font-size:.9rem;line-height:1.75;color:var(--muted);margin-bottom:18px}
+.testi-name{font-weight:700;font-size:.85rem}
+.testi-role{font-size:.75rem;color:var(--muted)}
+.testi-row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+
+/* ── PARTNERS / SPONSORS ── */
+.partners-section{padding:80px 0;border-top:1px solid var(--border);background:var(--dark)}
+.partners-inner{text-align:center}
+.partners-inner .eyebrow{margin-bottom:36px}
+.partners-logos{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.partners-logos span{font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;color:rgba(232,228,220,.18);letter-spacing:.06em;transition:color .3s}
+.partners-logos span:hover{color:rgba(232,228,220,.5)}
+
+/* ── ABOUT STRIP ── */
+.about-strip{padding:96px 0;position:relative;overflow:hidden}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-main{border-radius:18px;overflow:hidden}
+.about-img-main img{width:100%;height:440px;object-fit:cover;filter:brightness(.8)}
+.about-img-float{position:absolute;bottom:-24px;right:-24px;width:200px;border-radius:14px;overflow:hidden;border:4px solid var(--black);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.about-img-float img{width:100%;height:140px;object-fit:cover}
+.about-badge{position:absolute;top:24px;left:-20px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 20px;backdrop-filter:blur(10px)}
+.about-badge-num{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:800;line-height:1}
+.about-badge-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.about-content .section-h{margin-bottom:20px}
+.about-content .section-p{margin-bottom:28px}
+.about-points{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.about-pt{display:flex;gap:16px;align-items:flex-start}
+.about-icon{width:40px;height:40px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.about-icon.y{background:rgba(245,200,0,.12)}
+.about-icon.g{background:rgba(46,125,79,.12)}
+.about-icon.b{background:rgba(27,79,138,.12)}
+.about-pt-text h4{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.about-pt-text p{font-size:.85rem;color:var(--muted);line-height:1.6}
+
+/* ── CTA SECTION ── */
+.cta-section{padding:96px 0;position:relative;overflow:hidden;background:var(--panel)}
+.cta-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--grad)}
+.cta-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(232,122,0,.08) 0%,transparent 70%);pointer-events:none}
+.cta-h{font-family:'Sora',sans-serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-bottom:20px}
+.cta-p{font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:36px}
+.cta-btns{display:flex;gap:14px;flex-wrap:wrap}
+.cta-btns .btn-cta{padding:14px 32px;font-size:.9rem;border-radius:8px}
+.cta-btns .btn-ghost{padding:14px 32px;font-size:.9rem;border-radius:8px}
+.cta-img{border-radius:18px;overflow:hidden;position:relative}
+.cta-img img{width:100%;height:380px;object-fit:cover;filter:brightness(.75)}
+.cta-img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,200,0,.08),rgba(27,79,138,.1))}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:64px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.footer-brand-logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:16px}
+.footer-brand-p{font-size:.88rem;color:var(--muted);line-height:1.7;max-width:280px;margin-bottom:24px}
+.footer-social{display:flex;gap:10px}
+.s-icon{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);transition:border-color .2s,color .2s}
+.s-icon:hover{border-color:rgba(245,200,0,.4);color:var(--y)}
+.footer-col h5{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col ul li a{font-size:.88rem;color:rgba(232,228,220,.45);transition:color .2s}
+.footer-col ul li a:hover{color:var(--txt)}
+.footer-bottom{padding-top:32px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:.78rem;color:rgba(232,228,220,.3)}
+.footer-grad-line{height:2px;background:var(--grad);margin-bottom:48px}
+
+/* ── TICKER ── */
+.ticker-wrap{overflow:hidden;background:rgba(245,200,0,.04);border-top:1px solid rgba(245,200,0,.1);border-bottom:1px solid rgba(245,200,0,.1);padding:13px 0}
+.ticker-track{display:flex;animation:tick 28s linear infinite;width:max-content}
+.tick-item{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:0 32px;color:rgba(232,228,220,.3)}
+.tick-item .dot{color:var(--y);margin-right:28px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .feature-block,.about-inner,.cta-inner{grid-template-columns:1fr}
+  .feature-block.reverse{direction:ltr}
+  .cards-grid{grid-template-columns:1fr 1fr}
+  .testi-grid,.testi-row2{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-cell{border-right:none;border-bottom:1px solid var(--border)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .container,.nav-inner,.hero-inner{padding:0 20px}
+  .cards-grid,.testi-grid,.testi-row2{grid-template-columns:1fr}
+  .nav-menu{display:none}
+  .hero{padding:80px 0 60px}
+  .hero-content{padding:0 20px}
+  footer{padding:48px 20px 24px}
+  .quote-section{height:400px}
+  .cta-section,.about-strip,.feature-section{padding:64px 20px}
+}
+/* fade-in on scroll (lightweight) */
+.fade{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.fade.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  🔥 DealMaker Catalyst | March 24–26, 2026 · Richmond, VA &nbsp;—&nbsp;
+  <a href="#">Secure Your Seat Before It Sells Out →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span class="gt">DealMaker</span> Catalyst<sup>™</sup></a>
+    <ul class="nav-menu">
+      <li><a href="#">About</a></li>
+      <li><a href="#">National Events</a></li>
+      <li><a href="#">Local Meetups</a></li>
+      <li><a href="#">Sponsors</a></li>
+      <li><a href="#">Podcast</a></li>
+      <li><a href="#">Schedule</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#" class="btn-ghost">Find a Meetup</a>
+      <a href="#" class="btn-cta">Register Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag"><span></span>Elite Deal Makers Presents</div>
+      <h1 class="hero-h">
+        The Hub Where<br>
+        <span class="gt">Real Estate Investors</span><br>
+        Multiply Deals
+      </h1>
+      <p class="hero-sub">If you're tired of chasing deals alone, struggling to find private money, or leaving opportunities on the table—it's time to join the movement that's turning everyday investors into deal-making machines.</p>
+      <div class="hero-date-row">March 24 · 25 · 26, 2026 &nbsp;·&nbsp; Richmond, Virginia</div>
+      <div class="hero-btns">
+        <a href="#" class="btn-cta">Claim Your Seat</a>
+        <a href="#" class="btn-ghost">Find a Meetup Near You</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-main">
+        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&q=80" alt="National event"/>
+        <div class="hv-pill">March 2026 · Richmond</div>
+      </div>
+      <div class="hv-stat">
+        <div class="stat-num gt">500+</div>
+        <div class="hv-stat-lbl">Active Investors</div>
+      </div>
+      <div class="hv-card1">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Networking"/>
+      </div>
+      <div class="hv-card2">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Property"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="tick-item"><span class="dot">★</span>Off-Market Deals</span>
+    <span class="tick-item"><span class="dot">★</span>Private Lending</span>
+    <span class="tick-item"><span class="dot">★</span>BRRRR Strategy</span>
+    <span class="tick-item"><span class="dot">★</span>Capital Raising</span>
+    <span class="tick-item"><span class="dot">★</span>JV Partnerships</span>
+    <span class="tick-item"><span class="dot">★</span>National Network</span>
+    <span class="tick-item"><span class="dot">★</span>Local Meetups</span>
+    <span class="tick-item"><span class="dot">★</span>House Flipping</span>
+    <span class="tick-item"><span class="dot">★</span>Exclusive Discounts</span>
+    <span class="tick-item"><span class="dot">★</span>Richmond 2026</span>
+    <span class="tick-item"><span class="dot">★</span>Off-Market Deals</span>
+    <span class="tick-item"><span class="dot">★</span>Private Lending</span>
+    <span class="tick-item"><span class="dot">★</span>BRRRR Strategy</span>
+    <span class="tick-item"><span class="dot">★</span>Capital Raising</span>
+    <span class="tick-item"><span class="dot">★</span>JV Partnerships</span>
+    <span class="tick-item"><span class="dot">★</span>National Network</span>
+    <span class="tick-item"><span class="dot">★</span>Local Meetups</span>
+    <span class="tick-item"><span class="dot">★</span>House Flipping</span>
+    <span class="tick-item"><span class="dot">★</span>Exclusive Discounts</span>
+    <span class="tick-item"><span class="dot">★</span>Richmond 2026</span>
+  </div>
+</div>
+
+<!-- LOGO BAR -->
+<div class="logo-bar">
+  <div class="container">
+    <p class="logo-bar-label">Trusted by Investors Across the Country</p>
+    <div class="logo-scroll">
+      <span>Real Estate Investors</span>
+      <span>Private Lenders</span>
+      <span>Wholesalers</span>
+      <span>Fix &amp; Flippers</span>
+      <span>BRRRR Investors</span>
+      <span>Hard Money Lenders</span>
+      <span>Property Managers</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ FEATURE BLOCKS ════════════ -->
+<section class="feature-section">
+  <div class="container">
+
+    <!-- Block 1 -->
+    <div class="feature-block fade">
+      <div class="feature-img-wrap">
+        <div class="feature-img-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80" alt="National 3-Day Event"/>
+        <div class="feature-img-badge">National Events</div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-tag">Featured Experience</div>
+        <h2 class="feature-h">National 3-Day <span class="gt">DealMaker Catalyst</span> Events</h2>
+        <p class="feature-p">Transform your real estate business in 72 hours. Our flagship national conferences are where serious investors go to accelerate—walk out with actionable tactics that could add 5 or 6 figures to your bottom line.</p>
+        <ul class="feature-list">
+          <li><span class="ck">✓</span> Network with private lenders, flippers, and top-level investors</li>
+          <li><span class="ck">✓</span> Learn advanced strategies to raise capital, flip, BRRRR, and lend</li>
+          <li><span class="ck">✓</span> Access our AI-Powered Private Lending Studio</li>
+          <li><span class="ck">✓</span> Walk away with a deal-ready network that lasts beyond the event</li>
+        </ul>
+        <a href="#" class="feature-link gt">See Upcoming Events &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- Block 2 (reversed) -->
+    <div class="feature-block reverse fade">
+      <div class="feature-img-wrap">
+        <div class="feature-img-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80" alt="Local Meetups"/>
+        <div class="feature-img-badge">Local Meetups</div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-tag">National Reach · Local Relationships</div>
+        <h2 class="feature-h">Local <span class="gt">DealMaker Catalyst</span> Meetups</h2>
+        <p class="feature-p">National reach. Local relationships. Meet active investors in your own backyard, swap deals, find JV partners, and source private money from people who understand your market.</p>
+        <ul class="feature-list">
+          <li><span class="ck">✓</span> Meet active investors in your own backyard</li>
+          <li><span class="ck">✓</span> Swap deals, find JV partners, and source private money</li>
+          <li><span class="ck">✓</span> Build a trusted network that turns conversations into closings</li>
+          <li><span class="ck">✓</span> Ongoing community that keeps growing between events</li>
+        </ul>
+        <a href="#" class="feature-link gt">Find a Meetup Near You &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- Block 3 -->
+    <div class="feature-block fade">
+      <div class="feature-img-wrap">
+        <div class="feature-img-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&q=80" alt="Member Discounts"/>
+        <div class="feature-img-badge">Member Benefits</div>
+      </div>
+      <div class="feature-text">
+        <div class="feature-tag">Exclusive Access</div>
+        <h2 class="feature-h">Exclusive <span class="gt">Member Discounts</span> &amp; Resources</h2>
+        <p class="feature-p">Save thousands on tools and services you already use. Let your membership pay for itself multiple times over and get the edge your competition simply doesn't have access to.</p>
+        <ul class="feature-list">
+          <li><span class="ck">✓</span> Skip retail pricing on real estate software, services, and training</li>
+          <li><span class="ck">✓</span> Membership pays for itself multiple times over</li>
+          <li><span class="ck">✓</span> Get the edge your competition doesn't have</li>
+          <li><span class="ck">✓</span> Exclusive partner offers updated regularly</li>
+        </ul>
+        <a href="#" class="feature-link gt">Unlock Member Discounts &nbsp;→</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ STATS BAND ════════════ -->
+<div class="stats-band">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-cell fade">
+        <div class="stat-num gt">3</div>
+        <div class="stat-desc">Power-packed days per national event</div>
+      </div>
+      <div class="stat-cell fade">
+        <div class="stat-num gt">500+</div>
+        <div class="stat-desc">Active investors in the DealMaker community</div>
+      </div>
+      <div class="stat-cell fade">
+        <div class="stat-num gt">$6-fig</div>
+        <div class="stat-desc">Average member impact added to their bottom line</div>
+      </div>
+      <div class="stat-cell fade">
+        <div class="stat-num gt">100%</div>
+        <div class="stat-desc">Teach-a-thon — zero sell-a-thon. Always.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ OFFERINGS CARDS ════════════ -->
+<section class="offerings-section">
+  <div class="container">
+    <div class="offerings-header fade">
+      <p class="eyebrow">Everything You Need</p>
+      <h2 class="section-h">Accelerate Your Real Estate <span class="gt">Success</span></h2>
+      <p class="section-p">Three powerful ways to grow your business and your wealth, all inside the DealMaker Catalyst ecosystem.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="o-card fade">
+        <img class="o-card-img" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=700&q=80" alt="National Events"/>
+        <div class="o-card-body">
+          <div class="o-card-num">01</div>
+          <h3 class="o-card-title">National 3-Day Events</h3>
+          <p class="o-card-p">Transform your business in 72 hours at our flagship conferences — your unfair advantage in real estate.</p>
+          <div class="o-card-tags">
+            <span class="tag tag-y">Richmond 2026</span>
+            <span class="tag tag-g">Networking</span>
+            <span class="tag tag-b">Strategies</span>
+          </div>
+          <div class="o-card-accent" style="background:linear-gradient(90deg,var(--y),var(--o))"></div>
+        </div>
+      </div>
+      <div class="o-card fade">
+        <img class="o-card-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80" alt="Local Meetups"/>
+        <div class="o-card-body">
+          <div class="o-card-num">02</div>
+          <h3 class="o-card-title">Local Meetups</h3>
+          <p class="o-card-p">National reach with a local feel. Meet investors in your market who turn conversations into closings.</p>
+          <div class="o-card-tags">
+            <span class="tag tag-r">Nationwide</span>
+            <span class="tag tag-g">JV Partners</span>
+            <span class="tag tag-y">Private Money</span>
+          </div>
+          <div class="o-card-accent" style="background:linear-gradient(90deg,var(--r),var(--ol))"></div>
+        </div>
+      </div>
+      <div class="o-card fade">
+        <img class="o-card-img" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=700&q=80" alt="Member Discounts"/>
+        <div class="o-card-body">
+          <div class="o-card-num">03</div>
+          <h3 class="o-card-title">Member Discounts</h3>
+          <p class="o-card-p">Exclusive savings on tools, services, and training — your membership pays for itself many times over.</p>
+          <div class="o-card-tags">
+            <span class="tag tag-b">Software</span>
+            <span class="tag tag-g">Training</span>
+            <span class="tag tag-r">Savings</span>
+          </div>
+          <div class="o-card-accent" style="background:linear-gradient(90deg,var(--g),var(--b))"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FULL-WIDTH QUOTE ════════════ -->
+<div class="quote-section">
+  <div class="quote-bg">
+    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1800&q=80" alt="Investor community"/>
+  </div>
+  <div class="quote-content fade">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">Your network is your net worth—<span class="gt">and this is where you build both.</span></p>
+    <p class="quote-attr">— Jim Ingersoll, Founder · Elite Deal Makers</p>
+  </div>
+</div>
+
+<!-- ════════════ TESTIMONIALS ════════════ -->
+<section class="testi-section">
+  <div class="container">
+    <div class="testi-header fade">
+      <p class="eyebrow">What Investors Are Saying</p>
+      <h2 class="section-h">Real Results from <span class="gt">Real Investors</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"I still can't believe how fantastic Deal Makers was! The presenters were so inspiring and genuine. I feel so blessed to be a part of this extraordinary event — I learned so much and still have so much to process."</p>
+        <div class="testi-name">Tammy Bieniek</div>
+        <div class="testi-role">Real Estate Investor</div>
+      </div>
+      <div class="testi-card fade">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"DealMaker is a one of a kind event. Beyond learning how to grow your business ethically, this is a networking event like no other. Everyone is approachable and the speakers friendly and accessible. A teach-a-thon, not a sell-a-thon."</p>
+        <div class="testi-name">Augie Byllot</div>
+        <div class="testi-role">Real Estate Entrepreneur</div>
+      </div>
+      <div class="testi-card fade">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"Deal Maker truly took my investing to the next level. I've never met someone like Jim who has a genuine spirit, truly believes in people, and gives back in so many ways. I'm grateful for the path I'm on."</p>
+        <div class="testi-name">Junior Martin</div>
+        <div class="testi-role">Real Estate Investor</div>
+      </div>
+    </div>
+    <div class="testi-row2">
+      <div class="testi-card fade">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"DealMaker 2024 renewed my faith in people! After being burned in the past I was skeptical, but I immediately felt like I was in the right room. It was a life-changing experience for both me and my business."</p>
+        <div class="testi-name">Kim McFaline</div>
+        <div class="testi-role">Real Estate Investor</div>
+      </div>
+      <div class="testi-card fade">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"There are not many people in the United States that I trust and feel are as genuine and full of gratitude as Jim Ingersoll. He attracts the same kind of people and I'm not just happy to be part of this — I'm blessed."</p>
+        <div class="testi-name">Tom Olson</div>
+        <div class="testi-role">Real Estate Investor</div>
+      </div>
+      <div class="testi-card fade">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-q">"I've been to Jim's DealMaker conference a few times and it gets better each time. The people Jim has surrounded himself with are not only kind and experienced but genuinely giving. Relationships have turned into friendships."</p>
+        <div class="testi-name">Nathan Dobbins</div>
+        <div class="testi-role">Real Estate Investor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PARTNERS / SPONSORS ════════════ -->
+<section class="partners-section">
+  <div class="container">
+    <div class="partners-inner">
+      <p class="eyebrow">Event Sponsors &amp; Partners</p>
+      <div class="partners-logos">
+        <span>Hard Money Lenders</span>
+        <span>Title Companies</span>
+        <span>Real Estate Software</span>
+        <span>Property Management Co.</span>
+        <span>Investment Coaching</span>
+        <span>Private Equity Groups</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ABOUT STRIP ════════════ -->
+<section class="about-strip">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-wrap fade">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=900&q=80" alt="Jim Ingersoll and team"/>
+        </div>
+        <div class="about-img-float">
+          <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=400&q=80" alt="Real estate investment"/>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num gt">10+</div>
+          <div class="about-badge-lbl">Years of Events</div>
+        </div>
+      </div>
+      <div class="about-content fade">
+        <p class="eyebrow">About DealMaker Catalyst</p>
+        <h2 class="section-h">The Movement Turning Investors Into <span class="gt">Deal-Making Machines</span></h2>
+        <p class="section-p">DealMaker Catalyst was built on one belief: real estate is a team sport. Founded by Jim Ingersoll, our community has helped hundreds of investors find deals, raise capital, and build lasting wealth through the power of genuine connection.</p>
+        <div class="about-points">
+          <div class="about-pt">
+            <div class="about-icon y">🏠</div>
+            <div class="about-pt-text">
+              <h4>Off-Market Deal Flow</h4>
+              <p>Access deals that never hit MLS through our exclusive investor network.</p>
+            </div>
+          </div>
+          <div class="about-pt">
+            <div class="about-icon g">💰</div>
+            <div class="about-pt-text">
+              <h4>Private Money Connections</h4>
+              <p>Connect with real private lenders actively looking to fund deals like yours.</p>
+            </div>
+          </div>
+          <div class="about-pt">
+            <div class="about-icon b">🤝</div>
+            <div class="about-pt-text">
+              <h4>Genuine Community</h4>
+              <p>A teach-a-thon culture — zero gurus, zero sell-a-thon. Just real investors helping each other win.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="btn-cta" style="display:inline-block;padding:14px 32px;font-size:.9rem;border-radius:8px">Join DealMaker Catalyst</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CTA SECTION ════════════ -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="cta-inner">
+      <div class="fade">
+        <p class="eyebrow">Opportunities Move Fast</p>
+        <h2 class="cta-h">Your Network. Your Deals. Your Future — <span class="gt">Ignited.</span></h2>
+        <p class="cta-p">Seats at national events and spots in local meetups fill quickly. Don't miss the chance to network your way to your next deal. Join a local meetup, secure your seat at a national event, or unlock exclusive member discounts.</p>
+        <div class="cta-btns">
+          <a href="#" class="btn-cta">Claim Your Seat Now</a>
+          <a href="#" class="btn-ghost">Find a Local Meetup</a>
+        </div>
+      </div>
+      <div class="cta-img fade">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80" alt="Real estate investment property"/>
+        <div class="cta-img-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grad-line"></div>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-logo"><span class="gt">DealMaker</span> Catalyst™</div>
+        <p class="footer-brand-p">The hub where real estate investors multiply deals, capital, and connections. Powered by Elite Deal Makers.</p>
+        <div class="footer-social">
+          <a href="#" class="s-icon">in</a>
+          <a href="#" class="s-icon">f</a>
+          <a href="#" class="s-icon">ig</a>
+          <a href="#" class="s-icon">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Events</h5>
+        <ul>
+          <li><a href="#">National Events</a></li>
+          <li><a href="#">Local Meetups</a></li>
+          <li><a href="#">Venue</a></li>
+          <li><a href="#">Schedule</a></li>
+          <li><a href="#">Sponsors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#">Podcast</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Discount Program</a></li>
+          <li><a href="#">AI Lending Studio</a></li>
+          <li><a href="#">Testimonials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Jim Ingersoll</a></li>
+          <li><a href="#">Sponsorship Opportunities</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Elite Deal Makers · DealMaker Catalyst™. All rights reserved.</p>
+      <p>Your network is your net worth.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Lightweight scroll-triggered fade-in
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in')}})
+},{threshold:.12});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
